@@ -10,6 +10,10 @@ module.exports = {
         path: "app",
         env: {
           PORT: "42013",
+          // server.js listens on process.env.HOST, and Pinokio's conda shell
+          // sets HOST to the compiler triplet (x86_64-conda-linux-gnu), which
+          // makes listen() fail with EAI_AGAIN. Pin it to localhost.
+          HOST: "127.0.0.1",
           // Keep the saved AI key next to the launcher, outside app/, so
           // Reset and Update don't remove it.
           AICODEZERO_DATA_DIR: "{{path.resolve(cwd, 'data')}}",
