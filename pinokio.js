@@ -1,7 +1,7 @@
-// Pinokio launcher for AppBlips (the browser version: node server.js).
+// Pinokio launcher for AI Code Zero (the browser version: node server.js).
 module.exports = {
   version: "2.0",
-  title: "AppBlips",
+  title: "AI Code Zero",
   description: "Turn a plain-English prompt into a working app, website or game, with a live preview.",
   icon: "icon.png",
   menu: async (kernel, info) => {
@@ -28,7 +28,7 @@ module.exports = {
       const local = info.local("start.js")
       if (local && local.url) {
         return [
-          { default: true, icon: "fa-solid fa-rocket", text: "Open AppBlips", href: local.url },
+          { default: true, icon: "fa-solid fa-rocket", text: "Open AI Code Zero", href: local.url },
           { icon: "fa-solid fa-terminal", text: "Terminal", href: "start.js" },
         ]
       }
