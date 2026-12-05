@@ -1,4 +1,3 @@
-// Pulls the latest AI Code Zero and rebuilds it.
 module.exports = {
   run: [
     {

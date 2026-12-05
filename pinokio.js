@@ -1,4 +1,3 @@
-// Pinokio launcher for AI Code Zero (the browser version: node server.js).
 module.exports = {
   version: "2.0",
   title: "AI Code Zero",

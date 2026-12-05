@@ -1,5 +1,3 @@
-// Downloads AI Code Zero into app/, installs its packages and builds the page
-// once, so start.js only has to run the small server.
 module.exports = {
   run: [
     {
