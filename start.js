@@ -1,4 +1,3 @@
-const { projectRoot } = require('./_root');
 
 module.exports = {
   daemon: true,
