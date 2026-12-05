@@ -12,7 +12,7 @@ module.exports = {
           PORT: "42013",
           // Keep the saved AI key next to the launcher, outside app/, so
           // Reset and Update don't remove it.
-          APPBLIPS_DATA_DIR: "{{path.resolve(cwd, 'data')}}",
+          AICODEZERO_DATA_DIR: "{{path.resolve(cwd, 'data')}}",
         },
         message: "node server.js",
         on: [{ event: "/http:\\/\\/\\S+/", done: true }],

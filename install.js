@@ -6,7 +6,7 @@ module.exports = {
       when: "{{!exists('app')}}",
       method: "shell.run",
       params: {
-        message: "git clone https://github.com/techmitten/ai-code-zero app",
+        message: "git clone https://github.com/TechMitten/aicodezero app",
       },
     },
     {
