@@ -1,4 +1,4 @@
-// Downloads AppBlips into app/, installs its packages and builds the page
+// Downloads AI Code Zero into app/, installs its packages and builds the page
 // once, so start.js only has to run the small server.
 module.exports = {
   run: [
@@ -6,7 +6,7 @@ module.exports = {
       when: "{{!exists('app')}}",
       method: "shell.run",
       params: {
-        message: "git clone https://github.com/techmitten/app-blips app",
+        message: "git clone https://github.com/techmitten/ai-code-zero app",
       },
     },
     {
@@ -18,7 +18,7 @@ module.exports = {
     },
     {
       method: "notify",
-      params: { html: "AppBlips is installed. Click <b>Start</b> to open it." },
+      params: { html: "AI Code Zero is installed. Click <b>Start</b> to open it." },
     },
   ],
 }
