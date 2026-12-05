@@ -1,0 +1,20 @@
+{
+  "title": "AI Code Zero",
+  "description": "Turn a text prompt into a working app, website, or browser game, with a live sandboxed preview. Runs locally in your browser with your own AI key.",
+  "icon": "icon.png",
+  "links": [
+    {
+      "title": "Project",
+      "links": [
+        {
+          "title": "GitHub",
+          "value": "https://github.com/TechMitten/aicodezero"
+        },
+        {
+          "title": "Website",
+          "value": "https://aicodezero.com"
+        }
+      ]
+    }
+  ]
+}
