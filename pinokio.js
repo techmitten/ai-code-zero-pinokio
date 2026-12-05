@@ -1,120 +1,92 @@
-const path = require('node:path');
-const { projectRoot } = require('./_root');
-
-const TITLE = 'AI Code Zero';
-const DESCRIPTION = 'Turn a text prompt into a working app, website, or browser game, with a live sandboxed preview. Runs locally in your browser with your own AI key.';
-const GITHUB = 'https://github.com/TechMitten/aicodezero';
-
-const launcher = (prefix) => ({
-  version: '8.0.0',
-  title: TITLE,
-  description: DESCRIPTION,
-  icon: `${prefix}icon.png`,
+module.exports = {
+  version: "8.0.0",
+  title: "AI Code Zero",
+  description: "FOSS software studio to build apps, websites, and 3D games from plain-English prompts. https://github.com/techmitten/aicodezero",
+  icon: "icon.png",
   menu: async (kernel, info) => {
-    const script = (name) => `${prefix}${name}`;
-    const installed = info.exists(path.join(projectRoot, 'node_modules'));
-    const running = {
-      install: info.running(script('install.js')),
-      start: info.running(script('start.js')),
-      update: info.running(script('update.js')),
-      reset: info.running(script('reset.js')),
-    };
-
+    let installed = info.exists("app/node_modules") && info.exists("app/dist/index.html")
+    let running = {
+      install: info.running("install.js"),
+      start: info.running("start.js"),
+      update: info.running("update.js"),
+      reset: info.running("reset.js")
+    }
     if (running.install) {
       return [{
         default: true,
-        icon: 'fa-solid fa-plug',
-        text: 'Installing',
-        href: script('install.js'),
-      }];
-    }
-
-    if (running.update) {
-      return [{
-        default: true,
-        icon: 'fa-solid fa-rotate',
-        text: 'Updating',
-        href: script('update.js'),
-      }];
-    }
-
-    if (running.reset) {
-      return [{
-        default: true,
-        icon: 'fa-solid fa-broom',
-        text: 'Resetting',
-        href: script('reset.js'),
-      }];
-    }
-
-    if (installed) {
+        icon: "fa-solid fa-plug",
+        text: "Installing",
+        href: "install.js",
+      }]
+    } else if (installed) {
       if (running.start) {
-        const local = info.local(script('start.js'));
+        let local = info.local("start.js")
         if (local && local.url) {
           return [{
             default: true,
-            icon: 'fa-solid fa-rocket',
-            text: 'Open AI Code Zero',
+            icon: "fa-solid fa-rocket",
+            text: "Open Web UI",
             href: local.url,
           }, {
-            icon: 'fa-solid fa-terminal',
-            text: 'Terminal',
-            href: script('start.js'),
-          }];
+            icon: "fa-solid fa-arrow-up-right-from-square",
+            text: "Open in Browser",
+            href: local.url,
+            popout: true,
+          }, {
+            icon: "fa-solid fa-terminal",
+            text: "Terminal",
+            href: "start.js",
+          }]
+        } else {
+          return [{
+            default: true,
+            icon: "fa-solid fa-terminal",
+            text: "Terminal",
+            href: "start.js",
+          }]
         }
+      } else if (running.update) {
         return [{
           default: true,
-          icon: 'fa-solid fa-terminal',
-          text: 'Starting',
-          href: script('start.js'),
-        }];
+          icon: "fa-solid fa-terminal",
+          text: "Updating",
+          href: "update.js",
+        }]
+      } else if (running.reset) {
+        return [{
+          default: true,
+          icon: "fa-solid fa-terminal",
+          text: "Resetting",
+          href: "reset.js",
+        }]
+      } else {
+        return [{
+          default: true,
+          icon: "fa-solid fa-power-off",
+          text: "Start",
+          href: "start.js",
+        }, {
+          icon: "fa-solid fa-plug",
+          text: "Update",
+          href: "update.js",
+        }, {
+          icon: "fa-solid fa-plug",
+          text: "Install",
+          href: "install.js",
+        }, {
+          icon: "fa-regular fa-circle-xmark",
+          text: "Reset",
+          href: "reset.js",
+          confirm: "Are you sure you want to reset AI Code Zero? This removes the cloned app directory.",
+        }]
       }
-
+    } else {
       return [{
         default: true,
-        icon: 'fa-solid fa-power-off',
-        text: 'Start',
-        href: script('start.js'),
-      }, {
-        icon: 'fa-solid fa-rotate',
-        text: 'Update',
-        href: script('update.js'),
-      }, {
-        icon: 'fa-solid fa-plug',
-        text: 'Reinstall',
-        href: script('install.js'),
-      }, {
-        icon: 'fa-solid fa-broom',
-        text: 'Reset',
-        href: script('reset.js'),
-        confirm: 'This deletes node_modules and dist. Continue?',
-      }, {
-        icon: 'fa-solid fa-book',
-        text: 'README',
-        href: `${script('README.md')}?raw=true`,
-      }, {
-        icon: 'fa-brands fa-github',
-        text: 'GitHub',
-        href: GITHUB,
-      }];
+        icon: "fa-solid fa-plug",
+        text: "Install",
+        href: "install.js",
+      }]
     }
-
-    return [{
-      default: true,
-      icon: 'fa-solid fa-plug',
-      text: 'Install',
-      href: script('install.js'),
-    }, {
-      icon: 'fa-solid fa-book',
-      text: 'README',
-      href: `${script('README.md')}?raw=true`,
-    }, {
-      icon: 'fa-brands fa-github',
-      text: 'GitHub',
-      href: GITHUB,
-    }];
-  },
-});
-
-module.exports = launcher('');
-module.exports.forRoot = () => launcher('pin/');
+  }
+}

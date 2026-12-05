@@ -1,18 +1,22 @@
 {
   "title": "AI Code Zero",
-  "description": "Turn a text prompt into a working app, website, or browser game, with a live sandboxed preview. Runs locally in your browser with your own AI key.",
+  "description": "FOSS software studio to build apps, websites, and 3D games from plain-English prompts with live preview, visual editing, and an autonomous AI agent.",
   "icon": "icon.png",
   "links": [
     {
-      "title": "Project",
+      "title": "AI Code Zero",
       "links": [
         {
           "title": "GitHub",
-          "value": "https://github.com/TechMitten/aicodezero"
+          "value": "https://github.com/techmitten/aicodezero"
         },
         {
           "title": "Website",
           "value": "https://aicodezero.com"
+        },
+        {
+          "title": "Documentation",
+          "value": "https://docs.aicodezero.com"
         }
       ]
     }
