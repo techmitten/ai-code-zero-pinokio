@@ -1,1 +1,1 @@
-A pinokio script for https://github.com/techmitten/aicodezero
+A pinokio script for https://github.com/techmitten/appblips
